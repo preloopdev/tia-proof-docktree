@@ -7,22 +7,28 @@ on:
 permissions:
   contents: read
 jobs:
-  env:
-    name: env
+  env2:
+    name: env2
     runs-on: preloop-ubuntu-26.04-2vcpu-8gb
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Environment
+        with: { persist-credentials: false }
+      - name: Check
         run: |
-          set -x
-          uname -a
-          nproc; free -h; df -h / /tmp
-          which docker || true; docker info 2>&1 | head -5 || true
-          which node npm pnpm corepack bun || true; node --version 2>&1 || true; npm --version 2>&1 || true
-          which python3 uv pip3 || true; python3 --version 2>&1 || true; uv --version 2>&1 || true
-          which go || true; go version 2>&1 || true
-          which cargo rustc rustup || true; cargo --version 2>&1 || true
-          which git gh || true; git --version 2>&1 || true
-          env | sort | grep -iE 'preloop|runner|github|node|python|go|rust|path' | head -50
+          echo "nproc=$(nproc)"; free -h | head -2; df -h / /tmp | tail -3
+          docker info --format '{{.ServerVersion}}' 2>&1; echo "docker_exit=$?"
+          corepack --version 2>&1; corepack pnpm --version 2>&1 || true
+          curl -sS -o /dev/null -w 'npm:%{http_code}\n' https://registry.npmjs.org/vitest 2>&1 || true
+          curl -sS -o /dev/null -w 'pypi:%{http_code}\n' https://pypi.org/simple/pytest/ 2>&1 || true
+          curl -sS -o /dev/null -w 'crates:%{http_code}\n' https://index.crates.io/config.json 2>&1 || true
+  env8:
+    name: env8
+    runs-on: preloop-ubuntu-26.04-8vcpu-16gb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: Check
+        run: |
+          echo "nproc=$(nproc)"; free -h | head -2; df -h / /tmp | tail -3
+          docker info --format '{{.ServerVersion}}' 2>&1; echo "docker_exit=$?"
+          node --version; python3 --version; go version; cargo --version
