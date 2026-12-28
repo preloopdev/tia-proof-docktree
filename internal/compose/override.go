@@ -23,7 +23,7 @@ func GenerateOverride(project *ComposeProject, instanceName string, assignments 
 	// worktree project so that service names (e.g. "db", "api") resolve only
 	// within this stack, not across multiple worktrees or the main checkout
 	// running in parallel.
-	isoNet := instanceName + "-isolated"
+	isoNet := instanceName + "-broken"
 	override := &Override{
 		Services: map[string]ServiceOverride{},
 		Networks: map[string]NetworkOverride{
