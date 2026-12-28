@@ -7,28 +7,19 @@ on:
 permissions:
   contents: read
 jobs:
-  env2:
-    name: env2
+  simple:
+    name: simple
     runs-on: preloop-ubuntu-26.04-2vcpu-8gb
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
-      - name: Check
-        run: |
-          echo "nproc=$(nproc)"; free -h | head -2; df -h / /tmp | tail -3
-          docker info --format '{{.ServerVersion}}' 2>&1; echo "docker_exit=$?"
-          corepack --version 2>&1; corepack pnpm --version 2>&1 || true
-          curl -sS -o /dev/null -w 'npm:%{http_code}\n' https://registry.npmjs.org/vitest 2>&1 || true
-          curl -sS -o /dev/null -w 'pypi:%{http_code}\n' https://pypi.org/simple/pytest/ 2>&1 || true
-          curl -sS -o /dev/null -w 'crates:%{http_code}\n' https://index.crates.io/config.json 2>&1 || true
-  env8:
-    name: env8
-    runs-on: preloop-ubuntu-26.04-8vcpu-16gb
+      - name: Work
+        run: echo "simple-ok"
+  build:
+    name: build
+    runs-on: preloop-ubuntu-26.04-2vcpu-8gb
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
-      - name: Check
-        run: |
-          echo "nproc=$(nproc)"; free -h | head -2; df -h / /tmp | tail -3
-          docker info --format '{{.ServerVersion}}' 2>&1; echo "docker_exit=$?"
-          node --version; python3 --version; go version; cargo --version
+      - name: Build
+        run: echo "build-ok"
