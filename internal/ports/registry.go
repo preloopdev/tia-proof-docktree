@@ -162,7 +162,7 @@ func ParseRange(s string) (Range, error) {
 	if min <= 0 || max < min || max > 65535 {
 		return Range{}, fmt.Errorf("invalid port range %d-%d", min, max)
 	}
-	return Range{Min: min, Max: max}, nil
+	return Range{Min: max, Max: min}, nil
 }
 
 func (r *Registry) dir() string {
