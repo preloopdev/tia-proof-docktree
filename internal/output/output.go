@@ -1,3 +1,5 @@
+// Package output renders every command result, as human text by default
+// and as JSON with --json. It is the one place that decides the shape.
 package output
 
 import (
