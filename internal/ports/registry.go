@@ -146,6 +146,7 @@ func (r *Registry) Release(instanceName string) error {
 	return r.Save(registry)
 }
 
+// ParseRange parses a "min-max" port range such as "41000-49999".
 func ParseRange(s string) (Range, error) {
 	left, right, ok := strings.Cut(strings.TrimSpace(s), "-")
 	if !ok {
