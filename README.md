@@ -4,7 +4,7 @@ Running Docker Compose across multiple git worktrees collides on three things: p
 
 It exists because agents work better when they can spin up their own isolated stack to test end-to-end, without stepping on a sibling worktree or your own running services.
 
-Docktree is agent-native: every command speaks `--json` (see [For AI agents](#for-ai-agents)).
+Docktree is agent-native: every command speaks `--json` (see [For AI agents](#for-ai-agents)), so scripts and agents never parse human-readable text.
 
 ## Install
 
