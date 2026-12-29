@@ -17,6 +17,7 @@ const (
 	ExitConflict
 )
 
+// Renderer writes one command's result, as JSON or as human text.
 type Renderer struct {
 	JSON   bool
 	IsTTY  bool

@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/Bnjoroge1/docktree/main/install.sh 
 
 # Homebrew
 brew tap Bnjoroge1/tap
-brew trust Bnjoroge1/tap   # Homebrew 4.4+ requires trusting unsigned custom taps
+brew trust Bnjoroge1/tap   # Homebrew 4.4+ requires trusting unsigned custom taps first
 brew install docktree
 
 # From source
