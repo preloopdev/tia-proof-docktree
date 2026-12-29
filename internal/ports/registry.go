@@ -165,6 +165,11 @@ func ParseRange(s string) (Range, error) {
 	return Range{Min: min, Max: max}, nil
 }
 
+// Size returns how many ports the range spans, both endpoints included.
+func (r Range) Size() int {
+	return r.Max - r.Min + 1
+}
+
 func (r *Registry) dir() string {
 	if r.Dir != "" {
 		return r.Dir
