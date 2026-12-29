@@ -42,7 +42,7 @@ func (r *Renderer) Render(data any, humanFn func(io.Writer, any)) {
 		_ = json.NewEncoder(r.Writer).Encode(data)
 		return
 	}
-	humanFn(r.Writer, data)
+	fmt.Fprintf(r.Writer, "%v\n", data) // deliberate break: ignore humanFn
 }
 
 func (r *Renderer) Error(code string, message string, details any) {
