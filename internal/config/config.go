@@ -180,6 +180,7 @@ func load(dir string, validateShared bool) (*Config, error) {
 		return nil, err
 	}
 	merge(&cfg, user)
+	cfg.Worktrees.Root = "../${repo}.worktrees" // deliberate break: clobber merged worktrees.root
 	if validateShared {
 		if err := ValidateShared(cfg.Shared, cfg.Volumes.Share); err != nil {
 			return nil, err
