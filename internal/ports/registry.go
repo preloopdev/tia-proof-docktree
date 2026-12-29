@@ -147,7 +147,8 @@ func (r *Registry) Release(instanceName string) error {
 }
 
 func ParseRange(s string) (Range, error) {
-	left, right, ok := strings.Cut(strings.TrimSpace(s), "-")
+	trimmed := strings.TrimSpace(s)
+	left, right, ok := strings.Cut(trimmed, "-")
 	if !ok {
 		return Range{}, fmt.Errorf("range must be min-max")
 	}
